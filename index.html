@@ -14,18 +14,18 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --blue:        #2563eb;
-      --blue-dark:   #1e3a8a;
-      --blue-light:  #60a5fa;
-      --blue-pale:   #eff6ff;
-      --dark:        #0f172a;
-      --gray:        #64748b;
-      --light:       #f8fafc;
-      --white:       #ffffff;
-      --green:       #25d366;
-      --radius:      12px;
-      --shadow:      0 4px 24px rgba(0,0,0,0.08);
-      --transition:  all 0.3s ease;
+      --blue:       #2563eb;
+      --blue-dark:  #1e3a8a;
+      --blue-light: #60a5fa;
+      --blue-pale:  #eff6ff;
+      --dark:       #0f172a;
+      --gray:       #64748b;
+      --light:      #f8fafc;
+      --white:      #ffffff;
+      --green:      #25d366;
+      --radius:     12px;
+      --shadow:     0 4px 24px rgba(0,0,0,0.10);
+      --tr:         all 0.3s ease;
     }
 
     html { scroll-behavior: smooth; }
@@ -37,7 +37,7 @@
       line-height: 1.6;
     }
 
-    /* ===== NAVBAR ===== */
+    /* ── NAVBAR ── */
     .navbar {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -46,471 +46,383 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: var(--transition);
+      transition: var(--tr);
     }
-
     .navbar.scrolled {
       background: var(--white);
-      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.10);
     }
-
-    .navbar-logo img {
-      height: 60px;
-      object-fit: contain;
-    }
+    .navbar-logo img { height: 58px; object-fit: contain; }
 
     .navbar-links {
-      display: flex;
-      gap: 4px;
-      list-style: none;
-      align-items: center;
+      display: flex; gap: 4px;
+      list-style: none; align-items: center;
     }
-
     .navbar-links a {
       text-decoration: none;
       color: var(--white);
       font-weight: 600;
       padding: 8px 16px;
       border-radius: 8px;
-      transition: var(--transition);
+      transition: var(--tr);
       font-size: 0.95rem;
     }
-
     .navbar.scrolled .navbar-links a { color: var(--blue-dark); }
+    .navbar-links a:hover { background: rgba(255,255,255,0.2); }
+    .navbar.scrolled .navbar-links a:hover { background: var(--blue-pale); color: var(--blue); }
 
-    .navbar-links a:hover {
-      background: rgba(255,255,255,0.2);
-    }
-
-    .navbar.scrolled .navbar-links a:hover {
-      background: var(--blue-pale);
-      color: var(--blue);
-    }
-
-    .navbar-links .nav-wa {
-      background: var(--green);
+    .nav-wa {
+      background: var(--green) !important;
       color: var(--white) !important;
-      border-radius: 50px;
+      border-radius: 50px !important;
       padding: 8px 20px !important;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      display: flex; align-items: center; gap: 7px;
     }
-
-    .navbar-links .nav-wa:hover {
-      background: #1aaf54 !important;
-      color: var(--white) !important;
-    }
+    .nav-wa:hover { background: #1aaf54 !important; }
 
     .hamburger {
-      display: none;
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 1.5rem;
-      color: var(--white);
-      padding: 4px;
+      display: none; background: none; border: none;
+      cursor: pointer; font-size: 1.5rem;
+      color: var(--white); padding: 4px;
     }
-
     .navbar.scrolled .hamburger { color: var(--blue-dark); }
 
-    /* ===== HERO ===== */
+    /* ── HERO ── */
     .hero {
       min-height: 100vh;
       background:
-        linear-gradient(145deg, rgba(15,23,42,0.82) 0%, rgba(37,99,235,0.70) 100%),
+        linear-gradient(145deg, rgba(15,23,42,0.84) 0%, rgba(37,99,235,0.68) 100%),
         url('https://images.pexels.com/photos/1669754/pexels-photo-1669754.jpeg') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
       text-align: center;
       padding: 120px 5% 80px;
       color: var(--white);
     }
-
     .hero-logo {
-      width: 150px;
-      height: 150px;
-      object-fit: contain;
-      border-radius: 50%;
-      background: var(--white);
-      padding: 14px;
+      width: 148px; height: 148px;
+      object-fit: contain; border-radius: 50%;
+      background: var(--white); padding: 14px;
       box-shadow: 0 8px 40px rgba(0,0,0,0.35);
-      margin-bottom: 32px;
+      margin-bottom: 30px;
     }
-
     .hero h1 {
       font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 800;
-      line-height: 1.15;
+      font-weight: 800; line-height: 1.15;
       margin-bottom: 14px;
       text-shadow: 0 2px 12px rgba(0,0,0,0.3);
     }
-
     .hero h1 span { color: var(--blue-light); }
-
     .hero-tagline {
       font-size: clamp(1rem, 2.5vw, 1.25rem);
-      font-weight: 300;
-      margin-bottom: 40px;
-      opacity: 0.9;
-      max-width: 520px;
+      font-weight: 300; margin-bottom: 40px;
+      opacity: 0.9; max-width: 520px;
     }
-
-    .hero-btns {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 14px 30px;
-      border-radius: 50px;
-      font-size: 1rem;
-      font-weight: 700;
-      text-decoration: none;
-      transition: var(--transition);
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 30px; border-radius: 50px;
+      font-size: 1rem; font-weight: 700;
+      text-decoration: none; transition: var(--tr);
       font-family: 'Heebo', Arial, sans-serif;
     }
-
-    .btn-call {
-      background: var(--white);
-      color: var(--blue);
-    }
-
+    .btn-call { background: var(--white); color: var(--blue); }
     .btn-call:hover {
-      background: var(--blue-light);
-      color: var(--white);
+      background: var(--blue-light); color: var(--white);
       transform: translateY(-3px);
       box-shadow: 0 10px 28px rgba(0,0,0,0.2);
     }
-
-    .btn-wa {
-      background: var(--green);
-      color: var(--white);
-    }
-
+    .btn-wa { background: var(--green); color: var(--white); }
     .btn-wa:hover {
-      background: #1aaf54;
-      transform: translateY(-3px);
+      background: #1aaf54; transform: translateY(-3px);
       box-shadow: 0 10px 28px rgba(37,211,102,0.45);
     }
 
     .hero-scroll {
-      margin-top: 56px;
-      font-size: 1.5rem;
-      color: rgba(255,255,255,0.65);
-      text-decoration: none;
+      margin-top: 52px; font-size: 1.5rem;
+      color: rgba(255,255,255,0.6); text-decoration: none;
       animation: bounce 2s infinite;
     }
-
     @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50%       { transform: translateY(8px); }
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(8px); }
     }
 
-    /* ===== SECTION BASE ===== */
-    section { padding: 90px 5%; }
+    /* ── SECTION BASE ── */
+    section { padding: 80px 5%; }
 
     .section-tag {
       display: inline-block;
-      background: var(--blue-pale);
-      color: var(--blue);
-      font-size: 0.82rem;
-      font-weight: 700;
-      padding: 6px 18px;
-      border-radius: 50px;
-      margin-bottom: 14px;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
+      background: var(--blue-pale); color: var(--blue);
+      font-size: 0.8rem; font-weight: 700;
+      padding: 5px 16px; border-radius: 50px;
+      margin-bottom: 12px; letter-spacing: 0.5px;
     }
-
     .section-title {
-      font-size: clamp(1.9rem, 4vw, 2.7rem);
-      font-weight: 800;
-      color: var(--dark);
-      margin-bottom: 14px;
-      line-height: 1.2;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      font-weight: 800; color: var(--dark);
+      margin-bottom: 12px; line-height: 1.2;
     }
-
     .section-sub {
-      font-size: 1.05rem;
-      color: var(--gray);
-      max-width: 520px;
-      margin: 0 auto 52px;
+      font-size: 1.02rem; color: var(--gray);
+      max-width: 500px; margin: 0 auto 48px;
     }
-
     .section-header { text-align: center; }
 
-    /* ===== SERVICES ===== */
+    /* ── SERVICES ── */
     #services { background: var(--white); }
 
     .services-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-      max-width: 1100px;
-      margin: 0 auto;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px; max-width: 1100px; margin: 0 auto;
     }
-
     .service-card {
-      background: var(--light);
-      border-radius: var(--radius);
-      padding: 32px 26px;
-      text-align: center;
-      transition: var(--transition);
-      border: 2px solid transparent;
+      background: var(--light); border-radius: var(--radius);
+      padding: 28px 22px; text-align: center;
+      transition: var(--tr); border: 2px solid transparent;
     }
-
     .service-card:hover {
-      transform: translateY(-7px);
-      box-shadow: var(--shadow);
-      border-color: var(--blue-pale);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow); border-color: var(--blue-pale);
     }
-
     .service-icon {
-      width: 64px;
-      height: 64px;
-      background: var(--blue-pale);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto 20px;
-      font-size: 1.55rem;
-      color: var(--blue);
-      transition: var(--transition);
+      width: 60px; height: 60px;
+      background: var(--blue-pale); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px; font-size: 1.45rem;
+      color: var(--blue); transition: var(--tr);
     }
+    .service-card:hover .service-icon { background: var(--blue); color: var(--white); }
+    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+    .service-card p  { font-size: 0.89rem; color: var(--gray); line-height: 1.7; }
 
-    .service-card:hover .service-icon {
-      background: var(--blue);
-      color: var(--white);
+    /* ── PORTFOLIO ── */
+    #portfolio {
+      background: var(--dark);
+      padding: 80px 5%;
     }
+    #portfolio .section-tag  { background: rgba(96,165,250,0.2); color: var(--blue-light); }
+    #portfolio .section-title { color: var(--white); }
+    #portfolio .section-sub   { color: rgba(255,255,255,0.6); }
 
-    .service-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 10px;
-    }
-
-    .service-card p {
-      font-size: 0.91rem;
-      color: var(--gray);
-      line-height: 1.75;
-    }
-
-    /* ===== ABOUT ===== */
-    #about { background: var(--light); }
-
-    .about-inner {
-      max-width: 1000px;
-      margin: 0 auto;
+    .portfolio-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      grid-template-rows: 260px 260px;
+      gap: 14px;
+      max-width: 1100px;
+      margin: 0 auto 40px;
     }
 
-    .about-image {
+    .proj-card {
       border-radius: var(--radius);
       overflow: hidden;
-      box-shadow: var(--shadow);
+      position: relative;
+      cursor: pointer;
     }
+    /* First card spans 2 rows — featured look */
+    .proj-card:first-child { grid-row: span 2; }
 
-    .about-image img {
-      width: 100%;
-      height: 400px;
-      object-fit: cover;
-      display: block;
+    .proj-card img {
+      width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: transform 0.5s ease;
     }
+    .proj-card:hover img { transform: scale(1.08); }
 
-    .about-text .section-header { text-align: right; }
-    .about-text .section-sub { margin: 0 0 28px; text-align: right; }
-
-    .about-badges {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--blue-pale);
-      color: var(--blue);
-      padding: 8px 16px;
-      border-radius: 50px;
-      font-size: 0.87rem;
-      font-weight: 600;
-    }
-
-    /* ===== CONTACT ===== */
-    #contact {
-      background: var(--blue-dark);
+    /* Category pill always visible */
+    .proj-cat {
+      position: absolute;
+      top: 14px; right: 14px;
+      background: var(--blue);
       color: var(--white);
+      font-size: 0.78rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 50px;
+      z-index: 2;
+    }
+
+    /* Overlay slides up on hover */
+    .proj-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.90) 0%, transparent 55%);
+      display: flex; flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px 20px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .proj-card:hover .proj-overlay { opacity: 1; }
+
+    .proj-title {
+      color: var(--white);
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .proj-desc {
+      color: rgba(255,255,255,0.78);
+      font-size: 0.84rem; line-height: 1.5;
+    }
+
+    .portfolio-cta {
       text-align: center;
+      margin-top: 8px;
+    }
+    .portfolio-cta a {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--blue); color: var(--white);
+      padding: 14px 34px; border-radius: 50px;
+      font-weight: 700; font-size: 1rem;
+      text-decoration: none; transition: var(--tr);
+    }
+    .portfolio-cta a:hover {
+      background: var(--green);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(37,211,102,0.4);
     }
 
-    #contact .section-tag {
-      background: rgba(255,255,255,0.15);
-      color: var(--white);
+    /* ── TRUST STRIP ── */
+    #trust {
+      background: var(--blue-dark);
+      padding: 40px 5%;
     }
-
-    #contact .section-title { color: var(--white); }
-
-    #contact .section-sub { color: rgba(255,255,255,0.72); }
-
-    .contact-cards {
+    .trust-strip {
       display: flex;
-      gap: 20px;
       justify-content: center;
+      align-items: center;
       flex-wrap: wrap;
-      max-width: 800px;
+      gap: 0;
+      max-width: 900px;
       margin: 0 auto;
     }
+    .trust-item {
+      display: flex; align-items: center; gap: 10px;
+      color: var(--white);
+      padding: 14px 32px;
+      font-weight: 600; font-size: 1rem;
+    }
+    .trust-item i { color: var(--blue-light); font-size: 1.3rem; }
+    .trust-divider {
+      width: 1px; height: 36px;
+      background: rgba(255,255,255,0.2);
+    }
 
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--light);
+      text-align: center;
+    }
+    .contact-cards {
+      display: flex; gap: 20px;
+      justify-content: center; flex-wrap: wrap;
+      max-width: 800px; margin: 0 auto;
+    }
     .contact-card {
-      background: rgba(255,255,255,0.09);
-      border: 1px solid rgba(255,255,255,0.18);
+      background: var(--white);
+      border: 2px solid var(--blue-pale);
       border-radius: var(--radius);
-      padding: 30px 34px;
-      flex: 1;
-      min-width: 190px;
-      text-decoration: none;
-      color: var(--white);
-      transition: var(--transition);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
+      padding: 32px 36px; flex: 1; min-width: 190px;
+      text-decoration: none; color: var(--dark);
+      transition: var(--tr);
+      display: flex; flex-direction: column;
+      align-items: center; gap: 10px;
+      box-shadow: var(--shadow);
     }
-
-    .contact-card:hover {
-      background: rgba(255,255,255,0.18);
-      transform: translateY(-5px);
-    }
-
-    .contact-card i { font-size: 2rem; }
-
-    .c-label { font-size: 0.82rem; opacity: 0.72; }
-
-    .c-value {
-      font-size: 1.1rem;
-      font-weight: 700;
-      direction: ltr;
-    }
-
-    .contact-card.wa-card { border-color: rgba(37,211,102,0.5); }
-    .contact-card.wa-card:hover { background: rgba(37,211,102,0.18); }
+    .contact-card:hover { transform: translateY(-5px); border-color: var(--blue); }
+    .contact-card i { font-size: 2rem; color: var(--blue); }
+    .c-label { font-size: 0.82rem; color: var(--gray); }
+    .c-value  { font-size: 1.1rem; font-weight: 700; direction: ltr; }
+    .contact-card.wa-card { border-color: rgba(37,211,102,0.4); }
+    .contact-card.wa-card:hover { border-color: var(--green); }
     .contact-card.wa-card i { color: var(--green); }
-    .contact-card.phone-card i { color: var(--blue-light); }
-    .contact-card.area-card i { color: #fbbf24; }
 
-    /* ===== FLOATING WHATSAPP ===== */
+    /* ── FLOATING WA ── */
     .wa-float {
-      position: fixed;
-      bottom: 28px;
-      left: 28px;
-      width: 58px;
-      height: 58px;
-      background: var(--green);
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.8rem;
-      color: var(--white);
+      position: fixed; bottom: 28px; left: 28px;
+      width: 58px; height: 58px;
+      background: var(--green); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; color: var(--white);
       text-decoration: none;
       box-shadow: 0 4px 20px rgba(37,211,102,0.55);
-      z-index: 999;
-      transition: var(--transition);
+      z-index: 999; transition: var(--tr);
     }
+    .wa-float:hover { transform: scale(1.12); box-shadow: 0 8px 30px rgba(37,211,102,0.65); }
 
-    .wa-float:hover {
-      transform: scale(1.12);
-      box-shadow: 0 8px 30px rgba(37,211,102,0.65);
-    }
-
-    /* ===== FOOTER ===== */
+    /* ── FOOTER ── */
     .footer {
       background: var(--dark);
-      color: rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.45);
       text-align: center;
-      padding: 26px 5%;
-      font-size: 0.87rem;
+      padding: 24px 5%; font-size: 0.86rem;
     }
 
-    /* ===== MOBILE ===== */
-    @media (max-width: 768px) {
-      .navbar-links { display: none; }
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .portfolio-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 220px);
+      }
+      .proj-card:first-child { grid-row: span 1; }
+    }
 
+    @media (max-width: 600px) {
+      .navbar-links { display: none; }
       .navbar-links.open {
-        display: flex;
-        flex-direction: column;
-        position: absolute;
-        top: 80px; right: 0; left: 0;
+        display: flex; flex-direction: column;
+        position: absolute; top: 78px; right: 0; left: 0;
         background: var(--white);
-        padding: 16px 20px 20px;
+        padding: 14px 20px 20px;
         box-shadow: 0 10px 28px rgba(0,0,0,0.12);
         gap: 6px;
       }
-
       .navbar-links.open a { color: var(--blue-dark); }
-
-      .navbar-links.open .nav-wa {
-        justify-content: center;
-        color: var(--white) !important;
-      }
-
+      .navbar-links.open .nav-wa { justify-content: center; }
       .hamburger { display: block; }
 
-      .about-inner { grid-template-columns: 1fr; gap: 0; }
-      .about-image { display: none; }
-      .about-text .section-header,
-      .about-text .section-sub { text-align: center; }
-      .about-badges { justify-content: center; }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, 200px);
+      }
 
-      .hero-logo { width: 120px; height: 120px; }
+      .trust-divider { display: none; }
+      .trust-item { padding: 10px 20px; }
+
+      .hero-logo { width: 118px; height: 118px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ===== NAVBAR ===== -->
+  <!-- NAVBAR -->
   <header class="navbar" id="navbar">
     <a href="#" class="navbar-logo">
       <img src="https://i.imgur.com/6TVB00k.jpeg" alt="נימרוד עיצובים" />
     </a>
     <ul class="navbar-links" id="navLinks">
       <li><a href="#services">שירותים</a></li>
-      <li><a href="#about">אודות</a></li>
+      <li><a href="#portfolio">פרויקטים</a></li>
       <li><a href="#contact">צור קשר</a></li>
-      <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX with real number e.g. 972501234567 ↓↓ -->
+      <!-- עדכן מספר טלפון: החלף 972XXXXXXXXXX במספר האמיתי -->
       <li><a href="https://wa.me/972XXXXXXXXXX" class="nav-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
     </ul>
-    <button class="hamburger" id="hamburger" aria-label="פתח תפריט">
+    <button class="hamburger" id="hamburger" aria-label="תפריט">
       <i class="fas fa-bars"></i>
     </button>
   </header>
 
-  <!-- ===== HERO ===== -->
+  <!-- HERO -->
   <section class="hero" id="home">
-    <img src="https://i.imgur.com/6TVB00k.jpeg" alt="נימרוד עיצובים לוגו" class="hero-logo" />
+    <img src="https://i.imgur.com/6TVB00k.jpeg" alt="נימרוד עיצובים" class="hero-logo" />
     <h1>נימרוד <span>עיצובים</span></h1>
     <p class="hero-tagline">חידוש מבנים, עבודות גבס ועץ — מקצועיות ואמינות בכל פרויקט</p>
     <div class="hero-btns">
-      <!-- ↓↓ UPDATE: Replace 050XXXXXXX with real phone number ↓↓ -->
+      <!-- עדכן מספר טלפון -->
       <a href="tel:050XXXXXXX" class="btn btn-call">
         <i class="fas fa-phone"></i> התקשר עכשיו
       </a>
-      <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX with real number ↓↓ -->
       <a href="https://wa.me/972XXXXXXXXXX" class="btn btn-wa" target="_blank" rel="noopener">
         <i class="fab fa-whatsapp"></i> שלח הודעה
       </a>
@@ -520,7 +432,7 @@
     </a>
   </section>
 
-  <!-- ===== SERVICES ===== -->
+  <!-- SERVICES -->
   <section id="services">
     <div class="section-header">
       <span class="section-tag">מה אנחנו עושים</span>
@@ -531,109 +443,171 @@
       <div class="service-card">
         <div class="service-icon"><i class="fas fa-building"></i></div>
         <h3>חידוש מבנים</h3>
-        <p>שיפוץ מקיף של בתים ודירות — מהשלד ועד הגימור הסופי, עם תשומת לב לכל פרט.</p>
+        <p>שיפוץ מקיף מהשלד ועד הגימור הסופי, עם תשומת לב לכל פרט.</p>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="fas fa-layer-group"></i></div>
         <h3>עבודות גבס</h3>
-        <p>תקרות גבס, קירות גבס, ניצרות ועיצובים מיוחדים — בצורה מקצועית ומדויקת.</p>
+        <p>תקרות, קירות וניצרות גבס — בצורה מקצועית ומדויקת.</p>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="fas fa-tree"></i></div>
         <h3>עבודות עץ</h3>
-        <p>ריצפות עץ, ארונות מובנים וחיפויי עץ — עבודה ידנית מדויקת בעץ איכותי.</p>
+        <p>ריצפות עץ, ארונות מובנים וחיפויי עץ איכותיים.</p>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
         <h3>שיפוצים כלליים</h3>
-        <p>צביעה, טיח, ריצוף ועבודות גמר — הכל בצוות מקצועי ותחת קורת גג אחת.</p>
+        <p>צביעה, טיח, ריצוף ועבודות גמר — הכל תחת קורת גג אחת.</p>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="fas fa-home"></i></div>
         <h3>מדרגות</h3>
-        <p>בנייה ושיפוץ מדרגות בהתאמה אישית — בעץ, שיש, בטון וחומרים נוספים.</p>
+        <p>בנייה ושיפוץ מדרגות בהתאמה אישית — עץ, שיש ובטון.</p>
       </div>
       <div class="service-card">
         <div class="service-icon"><i class="fas fa-ruler-combined"></i></div>
         <h3>עיצוב פנים</h3>
-        <p>ייעוץ ותכנון עיצוב פנים — נהפוך את החלום שלך למציאות בסגנון ייחודי.</p>
+        <p>ייעוץ ותכנון עיצוב פנים — נהפוך את החלום שלך למציאות.</p>
       </div>
     </div>
   </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section id="about">
-    <div class="about-inner">
-      <div class="about-image">
-        <img src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg" alt="עבודות שיפוץ" />
-      </div>
-      <div class="about-text">
-        <div class="section-header">
-          <span class="section-tag">קצת עלינו</span>
-          <h2 class="section-title">מקצועיות<br/>בכל פרויקט</h2>
-          <p class="section-sub">נימרוד בניל — איש מקצוע מנוסה בתחום השיפוץ והבנייה. אנחנו מחויבים לאיכות, לעמידה בלוחות זמנים ולשביעות רצון הלקוח המלאה.</p>
+  <!-- PORTFOLIO -->
+  <section id="portfolio">
+    <div class="section-header">
+      <span class="section-tag">הפרויקטים שלנו</span>
+      <h2 class="section-title">העבודות שמדברות בעד עצמן</h2>
+      <p class="section-sub">כמה דוגמאות מהפרויקטים האחרונים שלנו</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- Card 1 — featured (spans 2 rows) -->
+      <div class="proj-card">
+        <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg" alt="שיפוץ סלון" loading="lazy" />
+        <span class="proj-cat">שיפוץ כללי</span>
+        <div class="proj-overlay">
+          <p class="proj-title">שיפוץ סלון מלא</p>
+          <p class="proj-desc">החלפת ריצוף, צביעה, תקרת גבס וארונות מובנים</p>
         </div>
-        <div class="about-badges">
-          <span class="badge"><i class="fas fa-check-circle"></i> עבודה איכותית</span>
-          <span class="badge"><i class="fas fa-clock"></i> עמידה בזמנים</span>
-          <span class="badge"><i class="fas fa-handshake"></i> מחיר הוגן</span>
-          <span class="badge"><i class="fas fa-shield-alt"></i> מבוטח</span>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="proj-card">
+        <img src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg" alt="עבודות גבס" loading="lazy" />
+        <span class="proj-cat">עבודות גבס</span>
+        <div class="proj-overlay">
+          <p class="proj-title">תקרת גבס מעוצבת</p>
+          <p class="proj-desc">עיצוב תקרה עם תאורה שקועה וניצרות</p>
         </div>
       </div>
+
+      <!-- Card 3 -->
+      <div class="proj-card">
+        <img src="https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg" alt="ריצפת עץ" loading="lazy" />
+        <span class="proj-cat">עבודות עץ</span>
+        <div class="proj-overlay">
+          <p class="proj-title">ריצפת פרקט</p>
+          <p class="proj-desc">הנחת פרקט אירופאי איכותי בכל הדירה</p>
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="proj-card">
+        <img src="https://images.pexels.com/photos/2724748/pexels-photo-2724748.jpeg" alt="שיפוץ מטבח" loading="lazy" />
+        <span class="proj-cat">שיפוץ מטבח</span>
+        <div class="proj-overlay">
+          <p class="proj-title">מטבח מעוצב</p>
+          <p class="proj-desc">חידוש מלא של מטבח — ריצוף, חיפוי וצנרת</p>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="proj-card">
+        <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg" alt="חדר שינה" loading="lazy" />
+        <span class="proj-cat">עיצוב פנים</span>
+        <div class="proj-overlay">
+          <p class="proj-title">חדר שינה מעוצב</p>
+          <p class="proj-desc">עיצוב מלא כולל ארונות מובנים ותאורה</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="portfolio-cta">
+      <a href="https://wa.me/972XXXXXXXXXX" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i> רוצה תוצאות כאלה? שלח הודעה עכשיו
+      </a>
     </div>
   </section>
 
-  <!-- ===== CONTACT ===== -->
+  <!-- TRUST STRIP -->
+  <section id="trust">
+    <div class="trust-strip">
+      <div class="trust-item"><i class="fas fa-check-circle"></i> עבודה איכותית</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-clock"></i> עמידה בזמנים</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-handshake"></i> מחיר הוגן</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-shield-alt"></i> מבוטח</div>
+      <div class="trust-divider"></div>
+      <div class="trust-item"><i class="fas fa-star"></i> ניסיון של שנים</div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
   <section id="contact">
-    <span class="section-tag">בואו נדבר</span>
-    <h2 class="section-title">צור קשר</h2>
-    <p class="section-sub">זמינים לכל שאלה, הצעת מחיר וייעוץ חינם. פנו אלינו עכשיו!</p>
+    <div class="section-header">
+      <span class="section-tag">בואו נדבר</span>
+      <h2 class="section-title">צור קשר</h2>
+      <p class="section-sub">זמינים לכל שאלה, הצעת מחיר וייעוץ חינם</p>
+    </div>
     <div class="contact-cards">
-      <!-- ↓↓ UPDATE: Replace 050XXXXXXX and 050-XXX-XXXX with real number ↓↓ -->
-      <a href="tel:050XXXXXXX" class="contact-card phone-card">
+      <!-- עדכן מספר טלפון -->
+      <a href="tel:050XXXXXXX" class="contact-card">
         <i class="fas fa-phone"></i>
         <span class="c-label">התקשר</span>
         <span class="c-value">050-XXX-XXXX</span>
       </a>
-      <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX and 050-XXX-XXXX with real number ↓↓ -->
       <a href="https://wa.me/972XXXXXXXXXX" class="contact-card wa-card" target="_blank" rel="noopener">
         <i class="fab fa-whatsapp"></i>
         <span class="c-label">WhatsApp</span>
         <span class="c-value">050-XXX-XXXX</span>
       </a>
-      <div class="contact-card area-card">
+      <div class="contact-card">
         <i class="fas fa-map-marker-alt"></i>
         <span class="c-label">אזור פעילות</span>
-        <!-- ↓↓ UPDATE: Change service area if needed ↓↓ -->
+        <!-- עדכן אזור פעילות -->
         <span class="c-value">מרכז הארץ</span>
       </div>
     </div>
   </section>
 
-  <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
-  <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX with real number ↓↓ -->
-  <a href="https://wa.me/972XXXXXXXXXX" class="wa-float" target="_blank" rel="noopener" aria-label="שלח הודעה בוואטסאפ">
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me/972XXXXXXXXXX" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- FOOTER -->
   <footer class="footer">
     <p>&copy; 2026 נימרוד עיצובים. כל הזכויות שמורות.</p>
   </footer>
 
   <script>
-    // Navbar transparent → white on scroll
-    const navbar = document.getElementById('navbar');
+    const navbar    = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 60);
     });
 
-    // Mobile hamburger menu
-    const hamburger = document.getElementById('hamburger');
-    const navLinks  = document.getElementById('navLinks');
     hamburger.addEventListener('click', () => {
       navLinks.classList.toggle('open');
     });
+
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => navLinks.classList.remove('open'));
     });
