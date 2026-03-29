@@ -23,67 +23,53 @@
       --light:      #f8fafc;
       --white:      #ffffff;
       --green:      #25d366;
-      --radius:     12px;
-      --shadow:     0 4px 24px rgba(0,0,0,0.10);
-      --tr:         all 0.3s ease;
+      --radius:     14px;
+      --shadow:     0 4px 28px rgba(0,0,0,0.10);
+      --tr:         all 0.35s ease;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
       font-family: 'Heebo', Arial, sans-serif;
-      background: var(--light);
+      background: var(--dark);
       color: var(--dark);
       line-height: 1.6;
     }
 
     /* ── NAVBAR ── */
     .navbar {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 1000;
-      padding: 12px 5%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000; padding: 12px 5%;
+      display: flex; align-items: center; justify-content: space-between;
       transition: var(--tr);
     }
     .navbar.scrolled {
       background: var(--white);
       box-shadow: 0 2px 20px rgba(0,0,0,0.10);
     }
-    .navbar-logo img { height: 58px; object-fit: contain; }
+    .navbar-logo img { height: 56px; object-fit: contain; }
 
-    .navbar-links {
-      display: flex; gap: 4px;
-      list-style: none; align-items: center;
-    }
+    .navbar-links { display: flex; gap: 4px; list-style: none; align-items: center; }
     .navbar-links a {
-      text-decoration: none;
-      color: var(--white);
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-      transition: var(--tr);
-      font-size: 0.95rem;
+      text-decoration: none; color: var(--white);
+      font-weight: 600; padding: 8px 15px; border-radius: 8px;
+      transition: var(--tr); font-size: 0.93rem;
     }
     .navbar.scrolled .navbar-links a { color: var(--blue-dark); }
-    .navbar-links a:hover { background: rgba(255,255,255,0.2); }
+    .navbar-links a:hover { background: rgba(255,255,255,0.18); }
     .navbar.scrolled .navbar-links a:hover { background: var(--blue-pale); color: var(--blue); }
 
     .nav-wa {
-      background: var(--green) !important;
-      color: var(--white) !important;
-      border-radius: 50px !important;
-      padding: 8px 20px !important;
+      background: var(--green) !important; color: var(--white) !important;
+      border-radius: 50px !important; padding: 8px 20px !important;
       display: flex; align-items: center; gap: 7px;
     }
     .nav-wa:hover { background: #1aaf54 !important; }
 
     .hamburger {
       display: none; background: none; border: none;
-      cursor: pointer; font-size: 1.5rem;
-      color: var(--white); padding: 4px;
+      cursor: pointer; font-size: 1.5rem; color: var(--white); padding: 4px;
     }
     .navbar.scrolled .hamburger { color: var(--blue-dark); }
 
@@ -91,34 +77,30 @@
     .hero {
       min-height: 100vh;
       background:
-        linear-gradient(145deg, rgba(15,23,42,0.84) 0%, rgba(37,99,235,0.68) 100%),
+        linear-gradient(160deg, rgba(15,23,42,0.88) 0%, rgba(37,99,235,0.65) 100%),
         url('https://images.pexels.com/photos/1669754/pexels-photo-1669754.jpeg') center/cover no-repeat;
       display: flex; flex-direction: column;
       align-items: center; justify-content: center;
-      text-align: center;
-      padding: 120px 5% 80px;
+      text-align: center; padding: 120px 5% 80px;
       color: var(--white);
     }
     .hero-logo {
-      width: 148px; height: 148px;
-      object-fit: contain; border-radius: 50%;
-      background: var(--white); padding: 14px;
-      box-shadow: 0 8px 40px rgba(0,0,0,0.35);
-      margin-bottom: 30px;
+      width: 140px; height: 140px; object-fit: contain;
+      border-radius: 50%; background: var(--white); padding: 13px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.4); margin-bottom: 28px;
     }
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 800; line-height: 1.15;
-      margin-bottom: 14px;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      font-weight: 800; line-height: 1.12; margin-bottom: 12px;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.35);
     }
     .hero h1 span { color: var(--blue-light); }
     .hero-tagline {
-      font-size: clamp(1rem, 2.5vw, 1.25rem);
-      font-weight: 300; margin-bottom: 40px;
-      opacity: 0.9; max-width: 520px;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 300; margin-bottom: 38px;
+      opacity: 0.88; max-width: 500px;
     }
-    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
 
     .btn {
       display: inline-flex; align-items: center; gap: 9px;
@@ -128,223 +110,187 @@
       font-family: 'Heebo', Arial, sans-serif;
     }
     .btn-call { background: var(--white); color: var(--blue); }
-    .btn-call:hover {
-      background: var(--blue-light); color: var(--white);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(0,0,0,0.2);
-    }
-    .btn-wa { background: var(--green); color: var(--white); }
-    .btn-wa:hover {
-      background: #1aaf54; transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(37,211,102,0.45);
-    }
+    .btn-call:hover { background: var(--blue-light); color: var(--white); transform: translateY(-3px); box-shadow: 0 10px 28px rgba(0,0,0,0.2); }
+    .btn-wa   { background: var(--green); color: var(--white); }
+    .btn-wa:hover { background: #1aaf54; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(37,211,102,0.45); }
 
     .hero-scroll {
-      margin-top: 52px; font-size: 1.5rem;
-      color: rgba(255,255,255,0.6); text-decoration: none;
+      margin-top: 50px; font-size: 1.4rem;
+      color: rgba(255,255,255,0.55); text-decoration: none;
       animation: bounce 2s infinite;
     }
     @keyframes bounce {
       0%,100% { transform: translateY(0); }
-      50%      { transform: translateY(8px); }
+      50%      { transform: translateY(9px); }
     }
 
-    /* ── SECTION BASE ── */
-    section { padding: 80px 5%; }
+    /* ── SECTION LABEL ── */
+    .sec-label {
+      text-align: center; margin-bottom: 48px;
+    }
+    .sec-tag {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      padding: 5px 18px; border-radius: 50px; margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+    .sec-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      font-weight: 800; line-height: 1.18; margin-bottom: 10px;
+    }
+    .sec-sub { font-size: 1rem; max-width: 480px; margin: 0 auto; }
 
-    .section-tag {
-      display: inline-block;
-      background: var(--blue-pale); color: var(--blue);
-      font-size: 0.8rem; font-weight: 700;
-      padding: 5px 16px; border-radius: 50px;
-      margin-bottom: 12px; letter-spacing: 0.5px;
-    }
-    .section-title {
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 800; color: var(--dark);
-      margin-bottom: 12px; line-height: 1.2;
-    }
-    .section-sub {
-      font-size: 1.02rem; color: var(--gray);
-      max-width: 500px; margin: 0 auto 48px;
-    }
-    .section-header { text-align: center; }
-
-    /* ── SERVICES ── */
-    #services { background: var(--white); }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px; max-width: 1100px; margin: 0 auto;
-    }
-    .service-card {
-      background: var(--light); border-radius: var(--radius);
-      padding: 28px 22px; text-align: center;
-      transition: var(--tr); border: 2px solid transparent;
-    }
-    .service-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow); border-color: var(--blue-pale);
-    }
-    .service-icon {
-      width: 60px; height: 60px;
-      background: var(--blue-pale); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 18px; font-size: 1.45rem;
-      color: var(--blue); transition: var(--tr);
-    }
-    .service-card:hover .service-icon { background: var(--blue); color: var(--white); }
-    .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
-    .service-card p  { font-size: 0.89rem; color: var(--gray); line-height: 1.7; }
-
-    /* ── PORTFOLIO ── */
+    /* ── PORTFOLIO (main section) ── */
     #portfolio {
       background: var(--dark);
-      padding: 80px 5%;
+      padding: 90px 4% 70px;
     }
-    #portfolio .section-tag  { background: rgba(96,165,250,0.2); color: var(--blue-light); }
-    #portfolio .section-title { color: var(--white); }
-    #portfolio .section-sub   { color: rgba(255,255,255,0.6); }
+    #portfolio .sec-tag  { background: rgba(96,165,250,0.18); color: var(--blue-light); }
+    #portfolio .sec-title { color: var(--white); }
+    #portfolio .sec-sub   { color: rgba(255,255,255,0.55); }
 
-    .portfolio-grid {
+    /* Masonry-style grid */
+    .gallery {
       display: grid;
-      grid-template-columns: 1.4fr 1fr 1fr;
-      grid-template-rows: 260px 260px;
-      gap: 14px;
-      max-width: 1100px;
-      margin: 0 auto 40px;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: 280px 220px 280px;
+      gap: 12px;
+      max-width: 1200px;
+      margin: 0 auto 44px;
     }
 
-    .proj-card {
+    /* Layout assignments */
+    .g1 { grid-column: 1; grid-row: 1 / 3; }   /* tall left */
+    .g2 { grid-column: 2; grid-row: 1; }
+    .g3 { grid-column: 3; grid-row: 1; }
+    .g4 { grid-column: 2 / 4; grid-row: 2; }   /* wide middle-right */
+    .g5 { grid-column: 1; grid-row: 3; }
+    .g6 { grid-column: 2; grid-row: 3; }
+    .g7 { grid-column: 3; grid-row: 3; }
+
+    .proj {
       border-radius: var(--radius);
       overflow: hidden;
       position: relative;
       cursor: pointer;
     }
-    /* First card spans 2 rows — featured look */
-    .proj-card:first-child { grid-row: span 2; }
-
-    .proj-card img {
+    .proj img {
       width: 100%; height: 100%;
       object-fit: cover; display: block;
       transition: transform 0.5s ease;
     }
-    .proj-card:hover img { transform: scale(1.08); }
+    .proj:hover img { transform: scale(1.07); }
 
-    /* Category pill always visible */
+    /* Always-visible category pill */
     .proj-cat {
-      position: absolute;
-      top: 14px; right: 14px;
-      background: var(--blue);
-      color: var(--white);
-      font-size: 0.78rem; font-weight: 700;
-      padding: 4px 14px; border-radius: 50px;
-      z-index: 2;
+      position: absolute; top: 14px; right: 14px;
+      background: rgba(37,99,235,0.85);
+      color: var(--white); font-size: 0.76rem; font-weight: 700;
+      padding: 4px 14px; border-radius: 50px; z-index: 2;
+      backdrop-filter: blur(4px);
     }
 
-    /* Overlay slides up on hover */
-    .proj-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(15,23,42,0.90) 0%, transparent 55%);
+    /* Hover overlay */
+    .proj-info {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,0.92) 0%, rgba(15,23,42,0.1) 55%);
       display: flex; flex-direction: column;
-      justify-content: flex-end;
-      padding: 22px 20px;
-      opacity: 0;
-      transition: opacity 0.35s ease;
+      justify-content: flex-end; padding: 22px 18px;
+      opacity: 0; transition: opacity 0.35s ease;
     }
-    .proj-card:hover .proj-overlay { opacity: 1; }
+    .proj:hover .proj-info { opacity: 1; }
+    .proj-name { color: var(--white); font-size: 1.1rem; font-weight: 700; margin-bottom: 4px; }
+    .proj-desc { color: rgba(255,255,255,0.76); font-size: 0.83rem; line-height: 1.5; }
 
-    .proj-title {
-      color: var(--white);
-      font-size: 1.1rem; font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .proj-desc {
-      color: rgba(255,255,255,0.78);
-      font-size: 0.84rem; line-height: 1.5;
-    }
-
-    .portfolio-cta {
-      text-align: center;
-      margin-top: 8px;
-    }
-    .portfolio-cta a {
+    /* CTA below gallery */
+    .gallery-cta { text-align: center; }
+    .gallery-cta a {
       display: inline-flex; align-items: center; gap: 10px;
-      background: var(--blue); color: var(--white);
-      padding: 14px 34px; border-radius: 50px;
-      font-weight: 700; font-size: 1rem;
+      background: var(--green); color: var(--white);
+      padding: 15px 36px; border-radius: 50px;
+      font-weight: 700; font-size: 1.05rem;
       text-decoration: none; transition: var(--tr);
     }
-    .portfolio-cta a:hover {
-      background: var(--green);
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px rgba(37,211,102,0.4);
+    .gallery-cta a:hover { background: #1aaf54; transform: translateY(-3px); box-shadow: 0 10px 28px rgba(37,211,102,0.45); }
+
+    /* ── SERVICES (compact) ── */
+    #services {
+      background: var(--light);
+      padding: 70px 5%;
     }
+    #services .sec-tag  { background: var(--blue-pale); color: var(--blue); }
+    #services .sec-title { color: var(--dark); }
+    #services .sec-sub   { color: var(--gray); }
+
+    .services-row {
+      display: flex; flex-wrap: wrap;
+      justify-content: center; gap: 14px;
+      max-width: 1000px; margin: 0 auto;
+    }
+    .svc {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--white); border: 2px solid var(--blue-pale);
+      border-radius: 50px; padding: 14px 24px;
+      font-weight: 600; font-size: 0.97rem; color: var(--dark);
+      transition: var(--tr); cursor: default;
+    }
+    .svc i { color: var(--blue); font-size: 1.1rem; }
+    .svc:hover { border-color: var(--blue); background: var(--blue-pale); transform: translateY(-2px); box-shadow: var(--shadow); }
 
     /* ── TRUST STRIP ── */
     #trust {
       background: var(--blue-dark);
-      padding: 40px 5%;
+      padding: 36px 5%;
     }
     .trust-strip {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0;
-      max-width: 900px;
-      margin: 0 auto;
+      display: flex; justify-content: center;
+      align-items: center; flex-wrap: wrap;
+      gap: 0; max-width: 920px; margin: 0 auto;
     }
     .trust-item {
-      display: flex; align-items: center; gap: 10px;
-      color: var(--white);
-      padding: 14px 32px;
-      font-weight: 600; font-size: 1rem;
+      display: flex; align-items: center; gap: 9px;
+      color: var(--white); padding: 12px 28px;
+      font-weight: 600; font-size: 0.97rem;
     }
-    .trust-item i { color: var(--blue-light); font-size: 1.3rem; }
-    .trust-divider {
-      width: 1px; height: 36px;
-      background: rgba(255,255,255,0.2);
-    }
+    .trust-item i { color: var(--blue-light); font-size: 1.2rem; }
+    .trust-div { width: 1px; height: 32px; background: rgba(255,255,255,0.2); }
 
     /* ── CONTACT ── */
     #contact {
       background: var(--light);
-      text-align: center;
+      padding: 80px 5%; text-align: center;
     }
+    #contact .sec-tag  { background: var(--blue-pale); color: var(--blue); }
+    #contact .sec-title { color: var(--dark); }
+    #contact .sec-sub   { color: var(--gray); }
+
     .contact-cards {
-      display: flex; gap: 20px;
+      display: flex; gap: 18px;
       justify-content: center; flex-wrap: wrap;
-      max-width: 800px; margin: 0 auto;
+      max-width: 740px; margin: 0 auto;
     }
     .contact-card {
-      background: var(--white);
-      border: 2px solid var(--blue-pale);
-      border-radius: var(--radius);
-      padding: 32px 36px; flex: 1; min-width: 190px;
+      background: var(--white); border: 2px solid var(--blue-pale);
+      border-radius: var(--radius); padding: 32px 36px;
+      flex: 1; min-width: 180px;
       text-decoration: none; color: var(--dark);
-      transition: var(--tr);
-      display: flex; flex-direction: column;
-      align-items: center; gap: 10px;
+      transition: var(--tr); display: flex;
+      flex-direction: column; align-items: center; gap: 10px;
       box-shadow: var(--shadow);
     }
     .contact-card:hover { transform: translateY(-5px); border-color: var(--blue); }
     .contact-card i { font-size: 2rem; color: var(--blue); }
-    .c-label { font-size: 0.82rem; color: var(--gray); }
+    .c-label { font-size: 0.8rem; color: var(--gray); }
     .c-value  { font-size: 1.1rem; font-weight: 700; direction: ltr; }
-    .contact-card.wa-card { border-color: rgba(37,211,102,0.4); }
-    .contact-card.wa-card:hover { border-color: var(--green); }
-    .contact-card.wa-card i { color: var(--green); }
+    .wa-card  { border-color: rgba(37,211,102,0.4); }
+    .wa-card i { color: var(--green); }
+    .wa-card:hover { border-color: var(--green); }
 
     /* ── FLOATING WA ── */
     .wa-float {
-      position: fixed; bottom: 28px; left: 28px;
-      width: 58px; height: 58px;
-      background: var(--green); border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1.8rem; color: var(--white);
+      position: fixed; bottom: 26px; left: 26px;
+      width: 58px; height: 58px; background: var(--green);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 1.8rem; color: var(--white);
       text-decoration: none;
       box-shadow: 0 4px 20px rgba(37,211,102,0.55);
       z-index: 999; transition: var(--tr);
@@ -353,44 +299,51 @@
 
     /* ── FOOTER ── */
     .footer {
-      background: var(--dark);
-      color: rgba(255,255,255,0.45);
-      text-align: center;
-      padding: 24px 5%; font-size: 0.86rem;
+      background: #060d1a;
+      color: rgba(255,255,255,0.38);
+      text-align: center; padding: 22px 5%; font-size: 0.84rem;
     }
 
-    /* ── MOBILE ── */
+    /* ── RESPONSIVE ── */
     @media (max-width: 900px) {
-      .portfolio-grid {
+      .gallery {
         grid-template-columns: 1fr 1fr;
-        grid-template-rows: repeat(3, 220px);
+        grid-template-rows: 220px 220px 220px 220px;
       }
-      .proj-card:first-child { grid-row: span 1; }
+      .g1 { grid-column: 1 / 3; grid-row: 1; }
+      .g2 { grid-column: 1;     grid-row: 2; }
+      .g3 { grid-column: 2;     grid-row: 2; }
+      .g4 { grid-column: 1 / 3; grid-row: 3; }
+      .g5 { grid-column: 1;     grid-row: 4; }
+      .g6 { grid-column: 2;     grid-row: 4; }
+      .g7 { display: none; }
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 580px) {
       .navbar-links { display: none; }
       .navbar-links.open {
         display: flex; flex-direction: column;
-        position: absolute; top: 78px; right: 0; left: 0;
+        position: absolute; top: 76px; right: 0; left: 0;
         background: var(--white);
         padding: 14px 20px 20px;
-        box-shadow: 0 10px 28px rgba(0,0,0,0.12);
-        gap: 6px;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.12); gap: 6px;
       }
       .navbar-links.open a { color: var(--blue-dark); }
       .navbar-links.open .nav-wa { justify-content: center; }
       .hamburger { display: block; }
 
-      .portfolio-grid {
+      .gallery {
         grid-template-columns: 1fr;
         grid-template-rows: repeat(6, 200px);
       }
+      .g1,.g2,.g3,.g4,.g5,.g6 { grid-column: 1; grid-row: auto; }
+      .g4 { grid-column: 1; }
+      .g7 { display: block; grid-column: 1; }
 
-      .trust-divider { display: none; }
-      .trust-item { padding: 10px 20px; }
+      .trust-div { display: none; }
+      .trust-item { padding: 9px 16px; }
 
-      .hero-logo { width: 118px; height: 118px; }
+      .hero-logo { width: 114px; height: 114px; }
     }
   </style>
 </head>
@@ -402,10 +355,10 @@
       <img src="https://i.imgur.com/6TVB00k.jpeg" alt="נימרוד עיצובים" />
     </a>
     <ul class="navbar-links" id="navLinks">
-      <li><a href="#services">שירותים</a></li>
       <li><a href="#portfolio">פרויקטים</a></li>
+      <li><a href="#services">שירותים</a></li>
       <li><a href="#contact">צור קשר</a></li>
-      <!-- עדכן מספר טלפון: החלף 972XXXXXXXXXX במספר האמיתי -->
+      <!-- עדכן: החלף 972XXXXXXXXXX במספר האמיתי -->
       <li><a href="https://wa.me/972XXXXXXXXXX" class="nav-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
     </ul>
     <button class="hamburger" id="hamburger" aria-label="תפריט">
@@ -419,126 +372,118 @@
     <h1>נימרוד <span>עיצובים</span></h1>
     <p class="hero-tagline">חידוש מבנים, עבודות גבס ועץ — מקצועיות ואמינות בכל פרויקט</p>
     <div class="hero-btns">
-      <!-- עדכן מספר טלפון -->
-      <a href="tel:050XXXXXXX" class="btn btn-call">
-        <i class="fas fa-phone"></i> התקשר עכשיו
-      </a>
-      <a href="https://wa.me/972XXXXXXXXXX" class="btn btn-wa" target="_blank" rel="noopener">
-        <i class="fab fa-whatsapp"></i> שלח הודעה
-      </a>
+      <!-- עדכן: החלף 050XXXXXXX במספר האמיתי -->
+      <a href="tel:050XXXXXXX" class="btn btn-call"><i class="fas fa-phone"></i> התקשר עכשיו</a>
+      <a href="https://wa.me/972XXXXXXXXXX" class="btn btn-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> שלח הודעה</a>
     </div>
-    <a href="#services" class="hero-scroll" aria-label="גלול למטה">
-      <i class="fas fa-chevron-down"></i>
-    </a>
+    <a href="#portfolio" class="hero-scroll" aria-label="גלול למטה"><i class="fas fa-chevron-down"></i></a>
   </section>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="section-header">
-      <span class="section-tag">מה אנחנו עושים</span>
-      <h2 class="section-title">השירותים שלנו</h2>
-      <p class="section-sub">מגוון שירותי שיפוץ ובנייה עם תוצאות מוגמרות ברמה גבוהה</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-building"></i></div>
-        <h3>חידוש מבנים</h3>
-        <p>שיפוץ מקיף מהשלד ועד הגימור הסופי, עם תשומת לב לכל פרט.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-layer-group"></i></div>
-        <h3>עבודות גבס</h3>
-        <p>תקרות, קירות וניצרות גבס — בצורה מקצועית ומדויקת.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-tree"></i></div>
-        <h3>עבודות עץ</h3>
-        <p>ריצפות עץ, ארונות מובנים וחיפויי עץ איכותיים.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
-        <h3>שיפוצים כלליים</h3>
-        <p>צביעה, טיח, ריצוף ועבודות גמר — הכל תחת קורת גג אחת.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-home"></i></div>
-        <h3>מדרגות</h3>
-        <p>בנייה ושיפוץ מדרגות בהתאמה אישית — עץ, שיש ובטון.</p>
-      </div>
-      <div class="service-card">
-        <div class="service-icon"><i class="fas fa-ruler-combined"></i></div>
-        <h3>עיצוב פנים</h3>
-        <p>ייעוץ ותכנון עיצוב פנים — נהפוך את החלום שלך למציאות.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PORTFOLIO -->
+  <!-- PORTFOLIO — first thing after hero -->
   <section id="portfolio">
-    <div class="section-header">
-      <span class="section-tag">הפרויקטים שלנו</span>
-      <h2 class="section-title">העבודות שמדברות בעד עצמן</h2>
-      <p class="section-sub">כמה דוגמאות מהפרויקטים האחרונים שלנו</p>
+    <div class="sec-label">
+      <span class="sec-tag">הפרויקטים שלנו</span>
+      <h2 class="sec-title">העבודות שמדברות בעד עצמן</h2>
+      <p class="sec-sub">גלול עם העכבר מעל כל תמונה לפרטים</p>
     </div>
 
-    <div class="portfolio-grid">
+    <div class="gallery">
 
-      <!-- Card 1 — featured (spans 2 rows) -->
-      <div class="proj-card">
+      <!-- g1 — tall featured -->
+      <div class="proj g1">
         <img src="https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg" alt="שיפוץ סלון" loading="lazy" />
-        <span class="proj-cat">שיפוץ כללי</span>
-        <div class="proj-overlay">
-          <p class="proj-title">שיפוץ סלון מלא</p>
-          <p class="proj-desc">החלפת ריצוף, צביעה, תקרת גבס וארונות מובנים</p>
+        <span class="proj-cat">שיפוץ סלון</span>
+        <div class="proj-info">
+          <p class="proj-name">חידוש סלון מלא</p>
+          <p class="proj-desc">ריצוף חדש, תקרת גבס עם תאורה שקועה, צביעה וארונות מובנים</p>
         </div>
       </div>
 
-      <!-- Card 2 -->
-      <div class="proj-card">
+      <!-- g2 -->
+      <div class="proj g2">
         <img src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg" alt="עבודות גבס" loading="lazy" />
         <span class="proj-cat">עבודות גבס</span>
-        <div class="proj-overlay">
-          <p class="proj-title">תקרת גבס מעוצבת</p>
-          <p class="proj-desc">עיצוב תקרה עם תאורה שקועה וניצרות</p>
+        <div class="proj-info">
+          <p class="proj-name">תקרת גבס מעוצבת</p>
+          <p class="proj-desc">עיצוב תקרה עם גבס, ניצרות ותאורה שקועה</p>
         </div>
       </div>
 
-      <!-- Card 3 -->
-      <div class="proj-card">
+      <!-- g3 -->
+      <div class="proj g3">
         <img src="https://images.pexels.com/photos/1648776/pexels-photo-1648776.jpeg" alt="ריצפת עץ" loading="lazy" />
         <span class="proj-cat">עבודות עץ</span>
-        <div class="proj-overlay">
-          <p class="proj-title">ריצפת פרקט</p>
+        <div class="proj-info">
+          <p class="proj-name">ריצפת פרקט</p>
           <p class="proj-desc">הנחת פרקט אירופאי איכותי בכל הדירה</p>
         </div>
       </div>
 
-      <!-- Card 4 -->
-      <div class="proj-card">
+      <!-- g4 — wide -->
+      <div class="proj g4">
         <img src="https://images.pexels.com/photos/2724748/pexels-photo-2724748.jpeg" alt="שיפוץ מטבח" loading="lazy" />
         <span class="proj-cat">שיפוץ מטבח</span>
-        <div class="proj-overlay">
-          <p class="proj-title">מטבח מעוצב</p>
-          <p class="proj-desc">חידוש מלא של מטבח — ריצוף, חיפוי וצנרת</p>
+        <div class="proj-info">
+          <p class="proj-name">מטבח מעוצב מהיסוד</p>
+          <p class="proj-desc">חידוש מלא — ריצוף, חיפוי, צנרת וארוניות חדשות</p>
         </div>
       </div>
 
-      <!-- Card 5 -->
-      <div class="proj-card">
-        <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg" alt="חדר שינה" loading="lazy" />
+      <!-- g5 -->
+      <div class="proj g5">
+        <img src="https://images.pexels.com/photos/1080721/pexels-photo-1080721.jpeg" alt="עיצוב פנים" loading="lazy" />
         <span class="proj-cat">עיצוב פנים</span>
-        <div class="proj-overlay">
-          <p class="proj-title">חדר שינה מעוצב</p>
+        <div class="proj-info">
+          <p class="proj-name">חדר שינה מעוצב</p>
           <p class="proj-desc">עיצוב מלא כולל ארונות מובנים ותאורה</p>
+        </div>
+      </div>
+
+      <!-- g6 -->
+      <div class="proj g6">
+        <img src="https://images.pexels.com/photos/3184160/pexels-photo-3184160.jpeg" alt="שיפוץ כללי" loading="lazy" />
+        <span class="proj-cat">שיפוץ כללי</span>
+        <div class="proj-info">
+          <p class="proj-name">שיפוץ דירה מלא</p>
+          <p class="proj-desc">מהשלד ועד הגימור — הכל תחת קורת גג אחת</p>
+        </div>
+      </div>
+
+      <!-- g7 -->
+      <div class="proj g7">
+        <img src="https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg" alt="חדר שינה" loading="lazy" />
+        <span class="proj-cat">עיצוב חדר</span>
+        <div class="proj-info">
+          <p class="proj-name">עיצוב חדר שינה</p>
+          <p class="proj-desc">ריצוף, צביעה ותאורה מותאמת אישית</p>
         </div>
       </div>
 
     </div>
 
-    <div class="portfolio-cta">
+    <div class="gallery-cta">
       <a href="https://wa.me/972XXXXXXXXXX" target="_blank" rel="noopener">
-        <i class="fab fa-whatsapp"></i> רוצה תוצאות כאלה? שלח הודעה עכשיו
+        <i class="fab fa-whatsapp"></i> רוצה תוצאות כאלה? דבר איתנו עכשיו
       </a>
+    </div>
+  </section>
+
+  <!-- SERVICES — compact pills -->
+  <section id="services">
+    <div class="sec-label">
+      <span class="sec-tag">השירותים שלנו</span>
+      <h2 class="sec-title">מה אנחנו עושים</h2>
+      <p class="sec-sub">מגוון שירותי שיפוץ ובנייה ברמה גבוהה</p>
+    </div>
+    <div class="services-row">
+      <div class="svc"><i class="fas fa-building"></i> חידוש מבנים</div>
+      <div class="svc"><i class="fas fa-layer-group"></i> עבודות גבס</div>
+      <div class="svc"><i class="fas fa-tree"></i> עבודות עץ</div>
+      <div class="svc"><i class="fas fa-paint-roller"></i> שיפוצים כלליים</div>
+      <div class="svc"><i class="fas fa-home"></i> מדרגות</div>
+      <div class="svc"><i class="fas fa-ruler-combined"></i> עיצוב פנים</div>
+      <div class="svc"><i class="fas fa-th-large"></i> ריצוף</div>
+      <div class="svc"><i class="fas fa-brush"></i> צביעה</div>
     </div>
   </section>
 
@@ -546,23 +491,23 @@
   <section id="trust">
     <div class="trust-strip">
       <div class="trust-item"><i class="fas fa-check-circle"></i> עבודה איכותית</div>
-      <div class="trust-divider"></div>
+      <div class="trust-div"></div>
       <div class="trust-item"><i class="fas fa-clock"></i> עמידה בזמנים</div>
-      <div class="trust-divider"></div>
+      <div class="trust-div"></div>
       <div class="trust-item"><i class="fas fa-handshake"></i> מחיר הוגן</div>
-      <div class="trust-divider"></div>
+      <div class="trust-div"></div>
       <div class="trust-item"><i class="fas fa-shield-alt"></i> מבוטח</div>
-      <div class="trust-divider"></div>
+      <div class="trust-div"></div>
       <div class="trust-item"><i class="fas fa-star"></i> ניסיון של שנים</div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact">
-    <div class="section-header">
-      <span class="section-tag">בואו נדבר</span>
-      <h2 class="section-title">צור קשר</h2>
-      <p class="section-sub">זמינים לכל שאלה, הצעת מחיר וייעוץ חינם</p>
+    <div class="sec-label">
+      <span class="sec-tag">בואו נדבר</span>
+      <h2 class="sec-title">צור קשר</h2>
+      <p class="sec-sub">זמינים לכל שאלה, הצעת מחיר וייעוץ חינם</p>
     </div>
     <div class="contact-cards">
       <!-- עדכן מספר טלפון -->
@@ -603,14 +548,8 @@
     window.addEventListener('scroll', () => {
       navbar.classList.toggle('scrolled', window.scrollY > 60);
     });
-
-    hamburger.addEventListener('click', () => {
-      navLinks.classList.toggle('open');
-    });
-
-    navLinks.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => navLinks.classList.remove('open'));
-    });
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(l => l.addEventListener('click', () => navLinks.classList.remove('open')));
   </script>
 </body>
 </html>
