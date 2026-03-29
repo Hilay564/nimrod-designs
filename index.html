@@ -1,200 +1,642 @@
 <!DOCTYPE html>
-<html lang="he">
+<html lang="he" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="נימרוד עיצובים - הופכים חלומות למציאות עם חדשנות ומומחיות. שיפוצים ברמה גבוהה, עבודות גבס, מדרגות ופתרונות עיצוב ייחודיים.">
-    <title>נימרוד עיצובים</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" href="https://i.imgur.com/6TVB00k.jpeg" type="image/jpeg">
-     <style>
-        /* Global Styles */
-        :root {
-            --primary-color: #2563eb;
-            --secondary-color: #1e3a8a;
-            --light-color: #f9f9f9;
-            --dark-color: #333;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="נימרוד עיצובים - חידוש מבנים, עבודות גבס ועץ. שיפוצים ברמה גבוהה." />
+  <title>נימרוד עיצובים | חידוש מבנים, גבס ועץ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="icon" href="https://i.imgur.com/6TVB00k.jpeg" type="image/jpeg" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        body {
-            font-family: 'Poppins', Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-            background-color: var(--light-color);
-            color: var(--dark-color);
-            scroll-behavior: smooth;
-        }
+    :root {
+      --blue:        #2563eb;
+      --blue-dark:   #1e3a8a;
+      --blue-light:  #60a5fa;
+      --blue-pale:   #eff6ff;
+      --dark:        #0f172a;
+      --gray:        #64748b;
+      --light:       #f8fafc;
+      --white:       #ffffff;
+      --green:       #25d366;
+      --radius:      12px;
+      --shadow:      0 4px 24px rgba(0,0,0,0.08);
+      --transition:  all 0.3s ease;
+    }
 
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: #ffffff;
-            padding: 10px 30px;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
+    html { scroll-behavior: smooth; }
 
-        .navbar .logo img {
-            height: 100px;
-            transition: transform 0.3s ease, filter 0.3s ease;
-        }
+    body {
+      font-family: 'Heebo', Arial, sans-serif;
+      background: var(--light);
+      color: var(--dark);
+      line-height: 1.6;
+    }
 
-        .navbar .logo img:hover {
-            transform: scale(1.1);
-            filter: brightness(1.2);
-        }
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 12px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
 
-        .navbar nav a {
-            color: var(--secondary-color);
-            text-decoration: none;
-            font-weight: 600;
-            padding: 10px 20px;
-            margin: 0 10px;
-            border-radius: 5px;
-            transition: background-color 0.3s ease, color 0.3s ease;
-        }
+    .navbar.scrolled {
+      background: var(--white);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+    }
 
-        .navbar nav a:hover,
-        .navbar nav a.active {
-            background-color: var(--primary-color);
-            color: #fff;
-        }
+    .navbar-logo img {
+      height: 60px;
+      object-fit: contain;
+    }
 
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            background: linear-gradient(to bottom, rgba(37, 99, 235, 0.6), rgba(255, 255, 255, 0.9)), url('https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg') no-repeat center center;
-            background-size: cover;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: var(--secondary-color);
-            padding: 20px;
-        }
+    .navbar-links {
+      display: flex;
+      gap: 4px;
+      list-style: none;
+      align-items: center;
+    }
 
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 20px;
-            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
-        }
+    .navbar-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
 
-        .hero p {
-            font-size: 1.2rem;
-            margin-bottom: 30px;
-            max-width: 600px;
-        }
+    .navbar.scrolled .navbar-links a { color: var(--blue-dark); }
 
-        .hero .btn {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 15px 30px;
-            font-size: 1.1rem;
-            font-weight: 600;
-            text-decoration: none;
-            border-radius: 30px;
-            transition: background-color 0.3s;
-        }
+    .navbar-links a:hover {
+      background: rgba(255,255,255,0.2);
+    }
 
-        .hero .btn:hover {
-            background-color: var(--secondary-color);
-        }
+    .navbar.scrolled .navbar-links a:hover {
+      background: var(--blue-pale);
+      color: var(--blue);
+    }
 
-        /* Footer */
-        .footer {
-            background-color: var(--light-color);
-            color: var(--dark-color);
-            text-align: center;
-            padding: 20px 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
+    .navbar-links .nav-wa {
+      background: var(--green);
+      color: var(--white) !important;
+      border-radius: 50px;
+      padding: 8px 20px !important;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
 
-        .footer a {
-            color: var(--primary-color);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
+    .navbar-links .nav-wa:hover {
+      background: #1aaf54 !important;
+      color: var(--white) !important;
+    }
 
-        .footer a:hover {
-            color: var(--secondary-color);
-        }
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--white);
+      padding: 4px;
+    }
 
-        .dark-mode-toggle {
-            cursor: pointer;
-            font-size: 1.2rem;
-            margin: 20px 0;
-            padding: 5px 10px;
-            background-color: var(--primary-color);
-            color: #fff;
-            border: none;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        }
+    .navbar.scrolled .hamburger { color: var(--blue-dark); }
 
-        .dark-mode-toggle:hover {
-            background-color: var(--secondary-color);
-        }
-    </style>
-   
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(145deg, rgba(15,23,42,0.82) 0%, rgba(37,99,235,0.70) 100%),
+        url('https://images.pexels.com/photos/1669754/pexels-photo-1669754.jpeg') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 5% 80px;
+      color: var(--white);
+    }
+
+    .hero-logo {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--white);
+      padding: 14px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.35);
+      margin-bottom: 32px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+    }
+
+    .hero h1 span { color: var(--blue-light); }
+
+    .hero-tagline {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 300;
+      margin-bottom: 40px;
+      opacity: 0.9;
+      max-width: 520px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+      font-family: 'Heebo', Arial, sans-serif;
+    }
+
+    .btn-call {
+      background: var(--white);
+      color: var(--blue);
+    }
+
+    .btn-call:hover {
+      background: var(--blue-light);
+      color: var(--white);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.2);
+    }
+
+    .btn-wa {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .btn-wa:hover {
+      background: #1aaf54;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 28px rgba(37,211,102,0.45);
+    }
+
+    .hero-scroll {
+      margin-top: 56px;
+      font-size: 1.5rem;
+      color: rgba(255,255,255,0.65);
+      text-decoration: none;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    /* ===== SECTION BASE ===== */
+    section { padding: 90px 5%; }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 6px 18px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--gray);
+      max-width: 520px;
+      margin: 0 auto 52px;
+    }
+
+    .section-header { text-align: center; }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--white); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--light);
+      border-radius: var(--radius);
+      padding: 32px 26px;
+      text-align: center;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .service-card:hover {
+      transform: translateY(-7px);
+      box-shadow: var(--shadow);
+      border-color: var(--blue-pale);
+    }
+
+    .service-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--blue-pale);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 1.55rem;
+      color: var(--blue);
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icon {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .service-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 10px;
+    }
+
+    .service-card p {
+      font-size: 0.91rem;
+      color: var(--gray);
+      line-height: 1.75;
+    }
+
+    /* ===== ABOUT ===== */
+    #about { background: var(--light); }
+
+    .about-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .about-image {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .about-image img {
+      width: 100%;
+      height: 400px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text .section-header { text-align: right; }
+    .about-text .section-sub { margin: 0 0 28px; text-align: right; }
+
+    .about-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--blue-pale);
+      color: var(--blue);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 0.87rem;
+      font-weight: 600;
+    }
+
+    /* ===== CONTACT ===== */
+    #contact {
+      background: var(--blue-dark);
+      color: var(--white);
+      text-align: center;
+    }
+
+    #contact .section-tag {
+      background: rgba(255,255,255,0.15);
+      color: var(--white);
+    }
+
+    #contact .section-title { color: var(--white); }
+
+    #contact .section-sub { color: rgba(255,255,255,0.72); }
+
+    .contact-cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--radius);
+      padding: 30px 34px;
+      flex: 1;
+      min-width: 190px;
+      text-decoration: none;
+      color: var(--white);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .contact-card:hover {
+      background: rgba(255,255,255,0.18);
+      transform: translateY(-5px);
+    }
+
+    .contact-card i { font-size: 2rem; }
+
+    .c-label { font-size: 0.82rem; opacity: 0.72; }
+
+    .c-value {
+      font-size: 1.1rem;
+      font-weight: 700;
+      direction: ltr;
+    }
+
+    .contact-card.wa-card { border-color: rgba(37,211,102,0.5); }
+    .contact-card.wa-card:hover { background: rgba(37,211,102,0.18); }
+    .contact-card.wa-card i { color: var(--green); }
+    .contact-card.phone-card i { color: var(--blue-light); }
+    .contact-card.area-card i { color: #fbbf24; }
+
+    /* ===== FLOATING WHATSAPP ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      width: 58px;
+      height: 58px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--white);
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.55);
+      z-index: 999;
+      transition: var(--transition);
+    }
+
+    .wa-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.65);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 26px 5%;
+      font-size: 0.87rem;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 768px) {
+      .navbar-links { display: none; }
+
+      .navbar-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px; right: 0; left: 0;
+        background: var(--white);
+        padding: 16px 20px 20px;
+        box-shadow: 0 10px 28px rgba(0,0,0,0.12);
+        gap: 6px;
+      }
+
+      .navbar-links.open a { color: var(--blue-dark); }
+
+      .navbar-links.open .nav-wa {
+        justify-content: center;
+        color: var(--white) !important;
+      }
+
+      .hamburger { display: block; }
+
+      .about-inner { grid-template-columns: 1fr; gap: 0; }
+      .about-image { display: none; }
+      .about-text .section-header,
+      .about-text .section-sub { text-align: center; }
+      .about-badges { justify-content: center; }
+
+      .hero-logo { width: 120px; height: 120px; }
+    }
+  </style>
 </head>
 <body>
-    <!-- ניווט -->
-    <header class="navbar">
-        <a href="index.html" class="logo">
-            <img src="https://i.imgur.com/6TVB00k.jpeg" alt="לוגו נימרוד" id="logo">
-        </a>
-        <nav>
-            <a href="index.html" class="active">בית</a>
-            <a href="aboutpage.html">אודות</a>
-            <a href="servicespage.html">שירותים</a>
-            <a href="contactpage.html">צור קשר</a>
-        </nav>
-        <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
-    </header>
 
-    <!-- אזור ראשי -->
-    <section class="hero" id="home">
-        <h1>ברוכים הבאים לנימרוד עיצובים</h1>
-        <p>מתמחים בשיפוצים, עיצוב פנים, עבודות גבס ומדרגות בהתאמה אישית.</p>
-        <a href="servicespage.html" class="btn">לצפייה בפרויקטים</a>
-    </section>
+  <!-- ===== NAVBAR ===== -->
+  <header class="navbar" id="navbar">
+    <a href="#" class="navbar-logo">
+      <img src="https://i.imgur.com/6TVB00k.jpeg" alt="נימרוד עיצובים" />
+    </a>
+    <ul class="navbar-links" id="navLinks">
+      <li><a href="#services">שירותים</a></li>
+      <li><a href="#about">אודות</a></li>
+      <li><a href="#contact">צור קשר</a></li>
+      <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX with real number e.g. 972501234567 ↓↓ -->
+      <li><a href="https://wa.me/972XXXXXXXXXX" class="nav-wa" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> WhatsApp</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="פתח תפריט">
+      <i class="fas fa-bars"></i>
+    </button>
+  </header>
 
-    <!-- תחתית הדף -->
-    <footer class="footer">
-        <p>&copy; 2025 נימרוד עיצובים. כל הזכויות שמורות.</p>
-    </footer>
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <img src="https://i.imgur.com/6TVB00k.jpeg" alt="נימרוד עיצובים לוגו" class="hero-logo" />
+    <h1>נימרוד <span>עיצובים</span></h1>
+    <p class="hero-tagline">חידוש מבנים, עבודות גבס ועץ — מקצועיות ואמינות בכל פרויקט</p>
+    <div class="hero-btns">
+      <!-- ↓↓ UPDATE: Replace 050XXXXXXX with real phone number ↓↓ -->
+      <a href="tel:050XXXXXXX" class="btn btn-call">
+        <i class="fas fa-phone"></i> התקשר עכשיו
+      </a>
+      <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX with real number ↓↓ -->
+      <a href="https://wa.me/972XXXXXXXXXX" class="btn btn-wa" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i> שלח הודעה
+      </a>
+    </div>
+    <a href="#services" class="hero-scroll" aria-label="גלול למטה">
+      <i class="fas fa-chevron-down"></i>
+    </a>
+  </section>
 
-    <script>
-        // מצב כהה
-        function toggleDarkMode() {
-            document.body.classList.toggle('dark-mode');
-            localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
-        }
+  <!-- ===== SERVICES ===== -->
+  <section id="services">
+    <div class="section-header">
+      <span class="section-tag">מה אנחנו עושים</span>
+      <h2 class="section-title">השירותים שלנו</h2>
+      <p class="section-sub">מגוון שירותי שיפוץ ובנייה עם תוצאות מוגמרות ברמה גבוהה</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-building"></i></div>
+        <h3>חידוש מבנים</h3>
+        <p>שיפוץ מקיף של בתים ודירות — מהשלד ועד הגימור הסופי, עם תשומת לב לכל פרט.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-layer-group"></i></div>
+        <h3>עבודות גבס</h3>
+        <p>תקרות גבס, קירות גבס, ניצרות ועיצובים מיוחדים — בצורה מקצועית ומדויקת.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-tree"></i></div>
+        <h3>עבודות עץ</h3>
+        <p>ריצפות עץ, ארונות מובנים וחיפויי עץ — עבודה ידנית מדויקת בעץ איכותי.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+        <h3>שיפוצים כלליים</h3>
+        <p>צביעה, טיח, ריצוף ועבודות גמר — הכל בצוות מקצועי ותחת קורת גג אחת.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-home"></i></div>
+        <h3>מדרגות</h3>
+        <p>בנייה ושיפוץ מדרגות בהתאמה אישית — בעץ, שיש, בטון וחומרים נוספים.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><i class="fas fa-ruler-combined"></i></div>
+        <h3>עיצוב פנים</h3>
+        <p>ייעוץ ותכנון עיצוב פנים — נהפוך את החלום שלך למציאות בסגנון ייחודי.</p>
+      </div>
+    </div>
+  </section>
 
-        // שמירת מצב כהה בין רענונים
-        window.addEventListener('load', () => {
-            if (localStorage.getItem('darkMode') === 'true') {
-                document.body.classList.add('dark-mode');
-            }
-        });
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-image">
+        <img src="https://images.pexels.com/photos/3990359/pexels-photo-3990359.jpeg" alt="עבודות שיפוץ" />
+      </div>
+      <div class="about-text">
+        <div class="section-header">
+          <span class="section-tag">קצת עלינו</span>
+          <h2 class="section-title">מקצועיות<br/>בכל פרויקט</h2>
+          <p class="section-sub">נימרוד בניל — איש מקצוע מנוסה בתחום השיפוץ והבנייה. אנחנו מחויבים לאיכות, לעמידה בלוחות זמנים ולשביעות רצון הלקוח המלאה.</p>
+        </div>
+        <div class="about-badges">
+          <span class="badge"><i class="fas fa-check-circle"></i> עבודה איכותית</span>
+          <span class="badge"><i class="fas fa-clock"></i> עמידה בזמנים</span>
+          <span class="badge"><i class="fas fa-handshake"></i> מחיר הוגן</span>
+          <span class="badge"><i class="fas fa-shield-alt"></i> מבוטח</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-        // אנימציית לוגו בעת טעינה
-        const logo = document.getElementById('logo');
-        window.addEventListener('load', () => {
-            logo.style.transition = 'transform 1s ease-in-out';
-            logo.style.transform = 'scale(1.2)';
-            setTimeout(() => {
-                logo.style.transform = 'scale(1)';
-            }, 1000);
-        });
-    </script>
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <span class="section-tag">בואו נדבר</span>
+    <h2 class="section-title">צור קשר</h2>
+    <p class="section-sub">זמינים לכל שאלה, הצעת מחיר וייעוץ חינם. פנו אלינו עכשיו!</p>
+    <div class="contact-cards">
+      <!-- ↓↓ UPDATE: Replace 050XXXXXXX and 050-XXX-XXXX with real number ↓↓ -->
+      <a href="tel:050XXXXXXX" class="contact-card phone-card">
+        <i class="fas fa-phone"></i>
+        <span class="c-label">התקשר</span>
+        <span class="c-value">050-XXX-XXXX</span>
+      </a>
+      <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX and 050-XXX-XXXX with real number ↓↓ -->
+      <a href="https://wa.me/972XXXXXXXXXX" class="contact-card wa-card" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i>
+        <span class="c-label">WhatsApp</span>
+        <span class="c-value">050-XXX-XXXX</span>
+      </a>
+      <div class="contact-card area-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <span class="c-label">אזור פעילות</span>
+        <!-- ↓↓ UPDATE: Change service area if needed ↓↓ -->
+        <span class="c-value">מרכז הארץ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+  <!-- ↓↓ UPDATE: Replace 972XXXXXXXXXX with real number ↓↓ -->
+  <a href="https://wa.me/972XXXXXXXXXX" class="wa-float" target="_blank" rel="noopener" aria-label="שלח הודעה בוואטסאפ">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <p>&copy; 2026 נימרוד עיצובים. כל הזכויות שמורות.</p>
+  </footer>
+
+  <script>
+    // Navbar transparent → white on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Mobile hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
 </body>
 </html>
